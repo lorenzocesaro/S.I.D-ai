@@ -17,200 +17,35 @@
       --text-main: #c9d1d9;
       --text-muted: #8b949e;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-
-    body {
-      background-color: var(--bg-dark);
-      color: var(--text-main);
-      display: flex;
-      flex-direction: column;
-      height: 100vh;
-      overflow: hidden;
-    }
-
-    /* HEADER */
-    header {
-      background-color: var(--bg-panel);
-      padding: 15px 20px;
-      border-bottom: 1px solid var(--border-color);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    header h1 {
-      font-size: 1.1rem;
-      color: var(--accent-blue);
-      letter-spacing: 1px;
-    }
-
-    .btn-settings {
-      background: transparent;
-      border: 1px solid var(--border-color);
-      color: var(--text-main);
-      padding: 6px 12px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 0.85rem;
-      transition: 0.2s;
-    }
+    body { background-color: var(--bg-dark); color: var(--text-main); display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+    header { background-color: var(--bg-panel); padding: 15px 20px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; }
+    header h1 { font-size: 1.1rem; color: var(--accent-blue); letter-spacing: 1px; }
+    .btn-settings { background: transparent; border: 1px solid var(--border-color); color: var(--text-main); padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; transition: 0.2s; }
     .btn-settings:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
-
-    /* CHAT CONTAINER */
-    #chat-box {
-      flex: 1;
-      padding: 20px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 15px;
-    }
-
-    .message {
-      max-width: 78%;
-      padding: 12px 16px;
-      border-radius: 12px;
-      line-height: 1.5;
-      font-size: 0.95rem;
-      white-space: pre-wrap;
-      word-wrap: break-word;
-      animation: fadeIn 0.2s ease-in;
-    }
-
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
-
-    .user-message {
-      background-color: var(--user-msg);
-      color: #ffffff;
-      align-self: flex-end;
-      border-bottom-right-radius: 2px;
-    }
-
-    .bot-message {
-      background-color: var(--bot-msg);
-      border: 1px solid var(--border-color);
-      align-self: flex-start;
-      border-bottom-left-radius: 2px;
-    }
-
-    .message img {
-      max-width: 100%;
-      max-height: 250px;
-      border-radius: 8px;
-      margin-bottom: 8px;
-      display: block;
-    }
-
-    /* INPUT AREA */
-    .input-wrapper {
-      background-color: var(--bg-panel);
-      border-top: 1px solid var(--border-color);
-      padding: 12px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    #image-preview-container {
-      display: none;
-      align-items: center;
-      gap: 10px;
-      background: var(--bg-dark);
-      padding: 6px 10px;
-      border-radius: 6px;
-      width: fit-content;
-      border: 1px solid var(--border-color);
-    }
+    #chat-box { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; }
+    .message { max-width: 78%; padding: 12px 16px; border-radius: 12px; line-height: 1.5; font-size: 0.95rem; white-space: pre-wrap; word-wrap: break-word; }
+    .user-message { background-color: var(--user-msg); color: #ffffff; align-self: flex-end; border-bottom-right-radius: 2px; }
+    .bot-message { background-color: var(--bot-msg); border: 1px solid var(--border-color); align-self: flex-start; border-bottom-left-radius: 2px; }
+    .message img { max-width: 100%; max-height: 250px; border-radius: 8px; margin-bottom: 8px; display: block; }
+    .input-wrapper { background-color: var(--bg-panel); border-top: 1px solid var(--border-color); padding: 12px 20px; display: flex; flex-direction: column; gap: 8px; }
+    #image-preview-container { display: none; align-items: center; gap: 10px; background: var(--bg-dark); padding: 6px 10px; border-radius: 6px; width: fit-content; border: 1px solid var(--border-color); }
     #image-preview-container img { height: 45px; border-radius: 4px; }
-    #remove-img { background: none; border: none; color: #f85149; cursor: pointer; font-weight: bold; }
-
-    .input-bar {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .icon-btn {
-      background: var(--bg-dark);
-      border: 1px solid var(--border-color);
-      color: var(--text-main);
-      width: 42px;
-      height: 42px;
-      border-radius: 8px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.1rem;
-      transition: 0.2s;
-    }
-    .icon-btn:hover { border-color: var(--accent-blue); }
-    .icon-btn.recording { border-color: #f85149; color: #f85149; animation: pulse 1s infinite; }
-
-    @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.08); } 100% { transform: scale(1); } }
-
-    #user-input {
-      flex: 1;
-      background-color: var(--bg-dark);
-      border: 1px solid var(--border-color);
-      color: var(--text-main);
-      padding: 12px 15px;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      outline: none;
-    }
+    #remove-img { background: none; border: none; color: #f85149; cursor: pointer; font-weight: bold; font-size: 0.85rem; }
+    .input-bar { display: flex; gap: 10px; align-items: center; }
+    .icon-btn { background: var(--bg-dark); border: 1px solid var(--border-color); color: var(--text-main); padding: 0 12px; height: 42px; border-radius: 8px; cursor: pointer; font-size: 0.8rem; font-weight: bold; }
+    .icon-btn:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+    .icon-btn.recording { border-color: #f85149; color: #f85149; }
+    #user-input { flex: 1; background-color: var(--bg-dark); border: 1px solid var(--border-color); color: var(--text-main); padding: 12px 15px; border-radius: 8px; font-size: 0.95rem; outline: none; }
     #user-input:focus { border-color: var(--accent-blue); }
-
-    #send-btn {
-      background-color: var(--btn-green);
-      color: white;
-      border: none;
-      padding: 0 22px;
-      height: 42px;
-      border-radius: 8px;
-      font-weight: bold;
-      cursor: pointer;
-      transition: 0.2s;
-    }
+    #send-btn { background-color: var(--btn-green); color: white; border: none; padding: 0 22px; height: 42px; border-radius: 8px; font-weight: bold; cursor: pointer; }
     #send-btn:hover { background-color: var(--btn-green-hover); }
-
-    /* MODALE IMPOSTAZIONI */
-    .modal-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.75);
-      justify-content: center;
-      align-items: center;
-      z-index: 100;
-    }
-
-    .modal {
-      background: var(--bg-panel);
-      border: 1px solid var(--border-color);
-      padding: 25px;
-      border-radius: 12px;
-      width: 90%;
-      max-width: 480px;
-      display: flex;
-      flex-direction: column;
-      gap: 15px;
-    }
-
-    .modal h2 { color: var(--accent-blue); font-size: 1.2rem; }
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75); justify-content: center; align-items: center; z-index: 100; }
+    .modal { background: var(--bg-panel); border: 1px solid var(--border-color); padding: 25px; border-radius: 12px; width: 90%; max-width: 480px; display: flex; flex-direction: column; gap: 15px; }
+    .modal h2 { color: var(--accent-blue); font-size: 1.15rem; }
     .modal label { font-size: 0.85rem; color: var(--text-muted); display: block; margin-bottom: 5px; }
-    .modal input[type="password"], .modal input[type="text"], .modal textarea {
-      width: 100%;
-      background: var(--bg-dark);
-      border: 1px solid var(--border-color);
-      color: var(--text-main);
-      padding: 10px;
-      border-radius: 6px;
-      font-size: 0.9rem;
-    }
+    .modal input[type="password"], .modal textarea { width: 100%; background: var(--bg-dark); border: 1px solid var(--border-color); color: var(--text-main); padding: 10px; border-radius: 6px; font-size: 0.9rem; }
     .modal textarea { height: 90px; resize: vertical; }
-
     .checkbox-row { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; cursor: pointer; }
     .modal-actions { display: flex; justify-content: space-between; margin-top: 10px; gap: 10px; }
     .btn-danger { background: #da3633; color: white; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; }
@@ -219,10 +54,9 @@
   </style>
 </head>
 <body>
-
   <header>
     <h1>S.I.D. // OPERATIVO</h1>
-    <button class="btn-settings" onclick="openSettings()">[ ⚙ Impostazioni ]</button>
+    <button class="btn-settings" onclick="openSettings()">[ Impostazioni ]</button>
   </header>
 
   <div id="chat-box"></div>
@@ -231,40 +65,34 @@
     <div id="image-preview-container">
       <img id="image-preview" src="" alt="Anteprima">
       <span style="font-size: 0.8rem; color: var(--text-muted);">Immagine allegata</span>
-      <button id="remove-img" onclick="clearImage()">✕</button>
+      <button id="remove-img" onclick="clearImage()">[ Rimuovi ]</button>
     </div>
-
     <div class="input-bar">
       <input type="file" id="image-input" accept="image/*" style="display: none;" onchange="handleImageUpload(event)">
-      <button class="icon-btn" title="Allega immagine" onclick="document.getElementById('image-input').click()">📎</button>
-      <button class="icon-btn" id="mic-btn" title="Parla con S.I.D." onclick="toggleVoiceInput()">🎤</button>
-      <input type="text" id="user-input" placeholder="Scrivi o parla con S.I.D..." onkeypress="if(event.key === 'Enter') sendMessage()">
+      <button class="icon-btn" title="Allega immagine" onclick="document.getElementById('image-input').click()">IMG</button>
+      <button class="icon-btn" id="mic-btn" title="Parla con S.I.D." onclick="toggleVoiceInput()">MIC</button>
+      <input type="text" id="user-input" placeholder="Scrivi un comando per S.I.D..." onkeypress="if(event.key === 'Enter') sendMessage()">
       <button id="send-btn" onclick="sendMessage()">Invia</button>
     </div>
   </div>
 
-  <!-- MODALE IMPOSTAZIONI -->
   <div class="modal-overlay" id="settings-modal">
     <div class="modal">
-      <h2>⚙ Configurazione Sistema S.I.D.</h2>
-      
+      <h2>Configurazione Sistema S.I.D.</h2>
       <div>
         <label>Chiave API (Google Gemini)</label>
         <input type="password" id="api-key-input" placeholder="Incolla qui la tua API Key AIzaSy...">
       </div>
-
       <div>
-        <label>Personalità / Istruzioni di Sistema (System Prompt)</label>
+        <label>Personalita / Istruzioni di Sistema</label>
         <textarea id="system-prompt-input"></textarea>
       </div>
-
       <label class="checkbox-row">
         <input type="checkbox" id="tts-toggle">
         <span>Risposta Vocale Automatica (S.I.D. parla ad alta voce)</span>
       </label>
-
       <div class="modal-actions">
-        <button class="btn-danger" onclick="clearMemory()">🗑 Cancella Memoria</button>
+        <button class="btn-danger" onclick="clearMemory()">Cancella Memoria</button>
         <div style="display: flex; gap: 8px;">
           <button class="btn-close" onclick="closeSettings()">Chiudi</button>
           <button class="btn-save" onclick="saveSettings()">Salva</button>
@@ -274,36 +102,197 @@
   </div>
 
   <script>
-    // ================= CONFIGURAZIONE E MEMORIA =================
     const DEFAULT_PROMPT = "Sei S.I.D. (Sistema Intelligente Dedicato), un'intelligenza artificiale avanzata, leale, analitica e leggermente empatica verso il tuo creatore. Rispondi in modo chiaro, diretto e utile, chiudendo spesso con un 'Passo Successivo:' operativo.";
-    
+
     let config = {
       apiKey: localStorage.getItem('sid_api_key') || '',
       systemPrompt: localStorage.getItem('sid_system_prompt') || DEFAULT_PROMPT,
       ttsEnabled: localStorage.getItem('sid_tts') === 'true'
     };
 
-    // Memoria conversazione: array di oggetti { role: 'user' | 'model', text: string, image?: string }
-    let chatHistory = JSON.parse(localStorage.getItem('sid_chat_history')) || [];
+    let chatHistory = JSON.parse(localStorage.getItem('sid_chat_history')) || new Array();
     let currentImageBase64 = null;
     let currentImageMimeType = null;
 
     const chatBox = document.getElementById('chat-box');
     const userInput = document.getElementById('user-input');
 
-    // ================= INIZIALIZZAZIONE =================
-    window.onload = () => {
+    window.onload = function() {
       if (chatHistory.length === 0) {
-        const welcome = "Sistemi online. Memoria inizializzata.\n\nPasso Successivo: Indicami il primo progetto o task su cui vuoi che focalizzi la mia potenza di calcolo.";
-        appendMessageToUI('model', welcome);
+        appendMessageToUI('model', "Sistemi online. Memoria inizializzata.\n\nPasso Successivo: Indicami il primo progetto o task su cui vuoi che focalizzi la mia potenza di calcolo.");
       } else {
-        chatHistory.forEach(msg => appendMessageToUI(msg.role, msg.text, msg.image));
+        chatHistory.forEach(function(msg) {
+          appendMessageToUI(msg.role, msg.text, msg.image);
+        });
       }
     };
 
-    function appendMessageToUI(role, text, imageSrc = null) {
+    function appendMessageToUI(role, text, imageSrc) {
       const div = document.createElement('div');
-      div.className = `message ${role === 'user' ? 'user-message' : 'bot-message'}`;
-      
+      div.className = 'message ' + (role === 'user' ? 'user-message' : 'bot-message');
       if (imageSrc) {
         const img = document.createElement('img');
+        img.src = imageSrc;
+        div.appendChild(img);
+      }
+      const textSpan = document.createElement('span');
+      textSpan.textContent = text;
+      div.appendChild(textSpan);
+      chatBox.appendChild(div);
+      chatBox.scrollTop = chatBox.scrollHeight;
+      return textSpan;
+    }
+
+    function saveHistory() {
+      if (chatHistory.length > 30) chatHistory = chatHistory.slice(-30);
+      localStorage.setItem('sid_chat_history', JSON.stringify(chatHistory));
+    }
+
+    function handleImageUpload(event) {
+      const file = event.target.files.item(0);
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const fullDataUrl = e.target.result;
+        document.getElementById('image-preview').src = fullDataUrl;
+        document.getElementById('image-preview-container').style.display = 'flex';
+        currentImageMimeType = file.type;
+        currentImageBase64 = fullDataUrl.split(',').at(1);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearImage() {
+      currentImageBase64 = null;
+      currentImageMimeType = null;
+      document.getElementById('image-input').value = '';
+      document.getElementById('image-preview-container').style.display = 'none';
+    }
+
+    let recognition = null;
+    if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      recognition = new SpeechRecognition();
+      recognition.lang = 'it-IT';
+recognition.continuous = false;
+recognition.onstart = function() { document.getElementById('mic-btn').classList.add('recording'); };
+recognition.onend = function() { document.getElementById('mic-btn').classList.remove('recording'); };
+recognition.onresult = function(event) {
+userInput.value = event.results.item(0).item(0).transcript;
+sendMessage();
+};
+}
+function toggleVoiceInput() {
+if (!recognition) {
+alert("Il tuo browser non supporta il riconoscimento vocale. Usa Chrome o Edge.");
+return;
+}
+window.speechSynthesis.cancel();
+recognition.start();
+}
+function speakText(text) {
+if (!config.ttsEnabled || !('speechSynthesis' in window)) return;
+window.speechSynthesis.cancel();
+const utterance = new SpeechSynthesisUtterance(text.replace(/[*#`]/g, ''));
+utterance.lang = 'it-IT';
+utterance.rate = 1.05;
+utterance.pitch = 0.95;
+window.speechSynthesis.speak(utterance);
+}
+async function sendMessage() {
+const text = userInput.value.trim();
+if (!text && !currentImageBase64) return;
+if (!config.apiKey) {
+alert("Inserisci prima la tua Chiave API cliccando su [ Impostazioni ] in alto a destra.");
+openSettings();
+return;
+}
+const fullImageSrc = currentImageBase64 ? ('data:' + currentImageMimeType + ';base64,' + currentImageBase64) : null;
+const base64ToSend = currentImageBase64;
+const mimeToSend = currentImageMimeType;
+appendMessageToUI('user', text || "[Immagine inviata]", fullImageSrc);
+chatHistory.push({ role: 'user', text: text || "Analizza questa immagine", image: fullImageSrc });
+saveHistory();
+userInput.value = '';
+clearImage();
+const botTextSpan = appendMessageToUI('model', "Elaborazione...");
+let fullBotResponse = "";
+const contents = chatHistory.slice(-10).map(function(msg, index, arr) {
+const parts = new Array({ text: msg.text });
+if (index === arr.length - 1 && base64ToSend) {
+parts.push({ inline_data: { mime_type: mimeToSend, data: base64ToSend } });
+}
+return { role: msg.role, parts: parts };
+});
+try {
+const endpoint = "https://googleapis.com" + config.apiKey;
+const response = await fetch(endpoint, {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({
+system_instruction: { parts: new Array({ text: config.systemPrompt }) },
+contents: contents
+})
+});
+if (!response.ok) {
+const errData = await response.json();
+throw new Error((errData.error && errData.error.message) || "Errore di connessione API");
+}
+const reader = response.body.getReader();
+const decoder = new TextDecoder("utf-8");
+botTextSpan.textContent = "";
+while (true) {
+const step = await reader.read();
+if (step.done) break;
+const chunk = decoder.decode(step.value, { stream: true });
+const lines = chunk.split('\n');
+for (let i = 0; i < lines.length; i++) {
+const line = lines.at(i);
+if (line.startsWith('data: ')) {
+const jsonStr = line.slice(6).trim();
+if (!jsonStr || jsonStr === '[DONE]') continue;
+try {
+const parsed = JSON.parse(jsonStr);
+const piece = (parsed.candidates && parsed.candidates.at(0) && parsed.candidates.at(0).content && parsed.candidates.at(0).content.parts && parsed.candidates.at(0).content.parts.at(0) && parsed.candidates.at(0).content.parts.at(0).text) || "";
+fullBotResponse += piece;
+botTextSpan.textContent = fullBotResponse;
+chatBox.scrollTop = chatBox.scrollHeight;
+} catch (e) {}
+}
+}
+}
+chatHistory.push({ role: 'model', text: fullBotResponse });
+saveHistory();
+speakText(fullBotResponse);
+} catch (error) {
+botTextSpan.textContent = "[ERRORE DI SISTEMA]: " + error.message;
+}
+}
+function openSettings() {
+document.getElementById('api-key-input').value = config.apiKey;
+document.getElementById('system-prompt-input').value = config.systemPrompt;
+document.getElementById('tts-toggle').checked = config.ttsEnabled;
+document.getElementById('settings-modal').style.display = 'flex';
+}
+function closeSettings() {
+document.getElementById('settings-modal').style.display = 'none';
+}
+function saveSettings() {
+config.apiKey = document.getElementById('api-key-input').value.trim();
+config.systemPrompt = document.getElementById('system-prompt-input').value.trim() || DEFAULT_PROMPT;
+config.ttsEnabled = document.getElementById('tts-toggle').checked;
+localStorage.setItem('sid_api_key', config.apiKey);
+localStorage.setItem('sid_system_prompt', config.systemPrompt);
+localStorage.setItem('sid_tts', config.ttsEnabled);
+closeSettings();
+}
+function clearMemory() {
+if (confirm("Vuoi davvero cancellare tutta la memoria della chat di S.I.D.?")) {
+localStorage.removeItem('sid_chat_history');
+chatHistory = new Array();
+chatBox.innerHTML = '';
+appendMessageToUI('model', "Memoria formattata. Pronto a ricominciare.");
+closeSettings();
+  </script>
+</body>
+</html>
