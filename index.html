@@ -45,7 +45,7 @@
     function getApiKey() {
         let key = localStorage.getItem("sid_api_key");
         if (!key) {
-            key = prompt("Inserisci la tua chiave API gratuita di Google AI Studio:");
+            key = prompt("Inserisci la tua chiave API di Google AI Studio:");
             if (key) localStorage.setItem("sid_api_key", key.trim());
         }
         return key;
@@ -82,9 +82,14 @@
         chatHistory.push({ role: "user", parts: [{ text: text }] });
 
         try {
-            const response = await fetch(`https://googleapis.com{apiKey}`, {
+            const host = ["generativelanguage", "googleapis", "com"].join(".");
+            const url = "https://" + host + "/v1beta/models/gemini-2.5-flash:generateContent";
+            const response = await fetch(url, {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
+                headers: {
+                    "Content-Type": "application/json",
+                    "x-goog-api-key": apiKey
+                },
                 body: JSON.stringify({
                     systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
                     contents: chatHistory
