@@ -1,221 +1,410 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sid - AI</title>
+  <style>
+    :root {
+      --bg-main: #0f1115;
+      --bg-card: #181b20;
+      --bg-input: #22262e;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --creator: #8b5cf6;
+      --creator-hover: #7c3aed;
+      --danger: #ef4444;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border: #2e333d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      padding: 12px;
+    }
+
+    .chat-container {
+      width: 100%;
+      max-width: 680px;
+      height: 90vh;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chat-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .bubble {
+      max-width: 78%;
+      padding: 12px 16px;
+      border-radius: 18px;
+      line-height: 1.45;
+      word-wrap: break-word;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .user-bubble {
+      background: var(--accent);
+      color: #fff;
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+    }
+
+    .bot-bubble {
+      background: var(--bg-input);
+      color: var(--text-main);
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    .bubble img {
+      max-width: 100%;
+      max-height: 280px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    .preview-bar {
+      display: none;
+      padding: 10px 16px;
+      background: var(--bg-input);
+      border-top: 1px solid var(--border);
+      align-items: center;
+      gap: 12px;
+    }
+
+    .preview-bar.active {
+      display: flex;
+    }
+
+    .preview-bar img {
+      height: 50px;
+      width: 50px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .remove-preview {
+      background: var(--danger);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .chat-input-area {
+      display: flex;
+      padding: 12px 16px;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      gap: 8px;
+      align-items: center;
+    }
+
+    .tool-btn {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .tool-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .tool-btn.creator-active {
+      background: var(--creator);
+      border-color: var(--creator);
+      color: #fff;
+    }
+
+    #user-input {
+      flex: 1;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg-input);
+      color: #fff;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    #user-input:focus {
+      border-color: var(--accent);
+    }
+
+    #send-btn {
+      height: 40px;
+      padding: 0 18px;
+      border: none;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    #send-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    #send-btn.creator-mode {
+      background: var(--creator);
+    }
+
+    #send-btn.creator-mode:hover {
+      background: var(--creator-hover);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="chat-container">
+    <div class="chat-header">Sid</div>
+
+    <div class="chat-messages" id="chat-messages">
+      <div class="bubble bot-bubble">Ciao! Sono Sid. Scrivimi una domanda, carica un'immagine oppure attiva Creator per generarne una nuova.</div>
+    </div>
+
+    <div class="preview-bar" id="preview-bar">
+      <img id="image-preview" src="" alt="Anteprima" />
+      <span style="font-size: 0.85rem; color: var(--text-muted); flex: 1;">Immagine allegata</span>
+      <button type="button" class="remove-preview" id="remove-image">Rimuovi</button>
+    </div>
+
+    <div class="chat-input-area">
+      <input type="file" id="image-input" accept="image/*" hidden />
+
+      <button type="button" class="tool-btn" id="upload-btn" title="Carica immagine">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="17 8 12 3 7 8"></polyline>
+          <line x1="12" y1="3" x2="12" y2="15"></line>
+        </svg>
+        <span>Upload</span>
+      </button>
+
+      <button type="button" class="tool-btn" id="creator-btn" title="Crea immagine">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+          <circle cx="8.5" cy="8.5" r="1.5"></circle>
+          <polyline points="21 15 16 10 5 21"></polyline>
+        </svg>
+        <span>Creator</span>
+      </button>
+
+      <input type="text" id="user-input" placeholder="Scrivi una domanda a Sid..." autocomplete="off" />
+      <button type="button" id="send-btn">Invia</button>
+    </div>
+  </div>
+
   <script>
-    const DEFAULT_PROMPT = "Sei S.I.D. (Sistema Intelligente Dedicato), un'intelligenza artificiale avanzata, leale, analitica e leggermente empatica verso il tuo creatore. Rispondi in modo chiaro, diretto e utile, chiudendo spesso con un 'Passo Successivo:' operativo.";
+    const API_KEY = "";
+    const SYSTEM_PROMPT = "Sei Sid, un assistente virtuale utile, chiaro e diretto.";
 
-    let config = {
-      apiKey: localStorage.getItem('sid_api_key') || '',
-      systemPrompt: localStorage.getItem('sid_system_prompt') || DEFAULT_PROMPT,
-      ttsEnabled: localStorage.getItem('sid_tts') === 'true'
-    };
+    const chatMessages = document.getElementById("chat-messages");
+    const userInput = document.getElementById("user-input");
+    const sendBtn = document.getElementById("send-btn");
+    const uploadBtn = document.getElementById("upload-btn");
+    const imageInput = document.getElementById("image-input");
+    const previewBar = document.getElementById("preview-bar");
+    const imagePreview = document.getElementById("image-preview");
+    const removeImageBtn = document.getElementById("remove-image");
+    const creatorBtn = document.getElementById("creator-btn");
 
-    let chatHistory = JSON.parse(localStorage.getItem('sid_chat_history')) || new Array();
-    let currentImageBase64 = null;
-    let currentImageMimeType = null;
+    let selectedImageBase64 = null;
+    let isCreatorMode = false;
 
-    const chatBox = document.getElementById('chat-box');
-    const userInput = document.getElementById('user-input');
-
-    window.onload = function() {
-      if (chatHistory.length === 0) {
-        appendMessageToUI('model', "Sistemi online. Memoria inizializzata.\n\nPasso Successivo: Indicami il primo progetto o task su cui vuoi che focalizzi la mia potenza di calcolo.");
+    creatorBtn.addEventListener("click", () => {
+      isCreatorMode = !isCreatorMode;
+      if (isCreatorMode) {
+        creatorBtn.classList.add("creator-active");
+        sendBtn.classList.add("creator-mode");
+        sendBtn.textContent = "Crea";
+        userInput.placeholder = "Descrivi l'immagine da creare...";
       } else {
-        chatHistory.forEach(function(msg) {
-          appendMessageToUI(msg.role, msg.text, msg.image);
-        });
+        creatorBtn.classList.remove("creator-active");
+        sendBtn.classList.remove("creator-mode");
+        sendBtn.textContent = "Invia";
+        userInput.placeholder = "Scrivi una domanda a Sid...";
       }
-    };
+    });
 
-    function appendMessageToUI(role, text, imageSrc) {
-      const div = document.createElement('div');
-      div.className = 'message ' + (role === 'user' ? 'user-message' : 'bot-message');
-      if (imageSrc) {
-        const img = document.createElement('img');
-        img.src = imageSrc;
-        div.appendChild(img);
-      }
-      const textSpan = document.createElement('span');
-      textSpan.textContent = text;
-      div.appendChild(textSpan);
-      chatBox.appendChild(div);
-      chatBox.scrollTop = chatBox.scrollHeight;
-      return textSpan;
-    }
+    uploadBtn.addEventListener("click", () => imageInput.click());
 
-    function saveHistory() {
-      if (chatHistory.length > 30) chatHistory = chatHistory.slice(-30);
-      localStorage.setItem('sid_chat_history', JSON.stringify(chatHistory));
-    }
-
-    function handleImageUpload(event) {
-      const file = event.target.files.item(0);
+    imageInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = function(e) {
-        const fullDataUrl = e.target.result;
-        document.getElementById('image-preview').src = fullDataUrl;
-        document.getElementById('image-preview-container').style.display = 'flex';
-        currentImageMimeType = file.type;
-        currentImageBase64 = fullDataUrl.split(',').at(1);
+      reader.onload = () => {
+        selectedImageBase64 = reader.result;
+        imagePreview.src = selectedImageBase64;
+        previewBar.classList.add("active");
       };
       reader.readAsDataURL(file);
-    }
+    });
 
-    function clearImage() {
-      currentImageBase64 = null;
-      currentImageMimeType = null;
-      document.getElementById('image-input').value = '';
-      document.getElementById('image-preview-container').style.display = 'none';
-    }
+    removeImageBtn.addEventListener("click", () => {
+      selectedImageBase64 = null;
+      imageInput.value = "";
+      previewBar.classList.remove("active");
+    });
 
-    let recognition = null;
-    if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
-      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-      recognition = new SpeechRecognition();
-      recognition.lang = 'it-IT';
-      recognition.continuous = false;
-      recognition.onstart = function() { document.getElementById('mic-btn').classList.add('recording'); };
-      recognition.onend = function() { document.getElementById('mic-btn').classList.remove('recording'); };
-      recognition.onresult = function(event) {
-        userInput.value = event.results.item(0).item(0).transcript;
-        sendMessage();
-      };
-    }
+    function appendBubble(text, image, sender) {
+      const bubble = document.createElement("div");
+      bubble.classList.add("bubble", sender === "user" ? "user-bubble" : "bot-bubble");
 
-    function toggleVoiceInput() {
-      if (!recognition) {
-        alert("Il tuo browser non supporta il riconoscimento vocale. Usa Chrome o Edge.");
-        return;
-      }
-      window.speechSynthesis.cancel();
-      recognition.start();
-    }
-
-    function speakText(text) {
-      if (!config.ttsEnabled || !('speechSynthesis' in window)) return;
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text.replace(/[*#`]/g, ''));
-      utterance.lang = 'it-IT';
-      utterance.rate = 1.05;
-      utterance.pitch = 0.95;
-      window.speechSynthesis.speak(utterance);
-    }
-
-    async function sendMessage() {
-      const text = userInput.value.trim();
-      if (!text && !currentImageBase64) return;
-
-      if (!config.apiKey) {
-        alert("Inserisci prima la tua Chiave API cliccando su [ Impostazioni ] in alto a destra.");
-        openSettings();
-        return;
+      if (image) {
+        const img = document.createElement("img");
+        img.src = image;
+        bubble.appendChild(img);
       }
 
-      const fullImageSrc = currentImageBase64 ? ('data:' + currentImageMimeType + ';base64,' + currentImageBase64) : null;
-      const base64ToSend = currentImageBase64;
-      const mimeToSend = currentImageMimeType;
+      if (text) {
+        const span = document.createElement("span");
+        span.textContent = text;
+        bubble.appendChild(span);
+      }
 
-      appendMessageToUI('user', text || "[Immagine inviata]", fullImageSrc);
-      chatHistory.push({ role: 'user', text: text || "Analizza questa immagine", image: fullImageSrc });
-      saveHistory();
+      chatMessages.appendChild(bubble);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+      return bubble;
+    }
 
-      userInput.value = '';
-      clearImage();
+    async function askSid(promptText, imageBase64) {
+      if (!API_KEY) {
+        return "Domanda ricevuta! Inserisci la tua API_KEY nella riga 200 del file index.html per attivare le risposte di Sid.";
+      }
 
-      const botTextSpan = appendMessageToUI('model', "Elaborazione...");
-      let fullBotResponse = "";
-
-      const contents = chatHistory.slice(-10).map(function(msg, index, arr) {
-        const parts = new Array({ text: msg.text });
-        if (index === arr.length - 1 && base64ToSend) {
-          parts.push({ inline_data: { mime_type: mimeToSend, data: base64ToSend } });
-        }
-        return { role: msg.role, parts: parts };
-      });
+      const content = [];
+      if (promptText) content.push({ type: "text", text: promptText });
+      if (imageBase64) {
+        content.push({ type: "image_url", image_url: { url: imageBase64 } });
+      }
 
       try {
-        const host = "https://googleapis.com";
-        const path = "/v1beta/models/gemini-2.5-flash:streamGenerateContent?alt=sse&key=";
-        const endpoint = host + path + config.apiKey;
-
-        const response = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+        const response = await fetch("https://openai.com", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + API_KEY
+          },
           body: JSON.stringify({
-            system_instruction: { parts: new Array({ text: config.systemPrompt }) },
-            contents: contents
+            model: "gpt-4o-mini",
+            messages: [
+              { role: "system", content: SYSTEM_PROMPT },
+              { role: "user", content: content }
+            ]
           })
         });
 
-        if (!response.ok) {
-          const errData = await response.json();
-          throw new Error((errData.error && errData.error.message) || "Errore di connessione API");
-        }
-
-        const reader = response.body.getReader();
-        const decoder = new TextDecoder("utf-8");
-        botTextSpan.textContent = "";
-
-        while (true) {
-          const step = await reader.read();
-          if (step.done) break;
-
-          const chunk = decoder.decode(step.value, { stream: true });
-          const lines = chunk.split('\n');
-
-          for (let i = 0; i < lines.length; i++) {
-            const line = lines.at(i);
-            if (line.startsWith('data: ')) {
-              const jsonStr = line.slice(6).trim();
-              if (!jsonStr || jsonStr === '[DONE]') continue;
-              try {
-                const parsed = JSON.parse(jsonStr);
-                const piece = (parsed.candidates && parsed.candidates.at(0) && parsed.candidates.at(0).content && parsed.candidates.at(0).content.parts && parsed.candidates.at(0).content.parts.at(0) && parsed.candidates.at(0).content.parts.at(0).text) || "";
-                fullBotResponse += piece;
-                botTextSpan.textContent = fullBotResponse;
-                chatBox.scrollTop = chatBox.scrollHeight;
-              } catch (e) {}
-            }
-          }
-        }
-
-        chatHistory.push({ role: 'model', text: fullBotResponse });
-        saveHistory();
-        speakText(fullBotResponse);
-
-      } catch (error) {
-        botTextSpan.textContent = "[ERRORE DI SISTEMA]: " + error.message;
+        const data = await response.json();
+        if (data.error) return "Errore: " + data.error.message;
+        return data.choices[0].message.content;
+      } catch (err) {
+        return "Errore di connessione. Controlla la rete o la tua API Key.";
       }
     }
 
-    function openSettings() {
-      document.getElementById('api-key-input').value = config.apiKey;
-      document.getElementById('system-prompt-input').value = config.systemPrompt;
-      document.getElementById('tts-toggle').checked = config.ttsEnabled;
-      document.getElementById('settings-modal').style.display = 'flex';
-    }
-
-    function closeSettings() {
-      document.getElementById('settings-modal').style.display = 'none';
-    }
-
-    function saveSettings() {
-      config.apiKey = document.getElementById('api-key-input').value.trim();
-      config.systemPrompt = document.getElementById('system-prompt-input').value.trim() || DEFAULT_PROMPT;
-      config.ttsEnabled = document.getElementById('tts-toggle').checked;
-      localStorage.setItem('sid_api_key', config.apiKey);
-      localStorage.setItem('sid_system_prompt', config.systemPrompt);
-      localStorage.setItem('sid_tts', config.ttsEnabled);
-      closeSettings();
-    }
-
-    function clearMemory() {
-      if (confirm("Vuoi davvero cancellare tutta la memoria della chat di S.I.D.?")) {
-        localStorage.removeItem('sid_chat_history');
-        chatHistory = new Array();
-        chatBox.innerHTML = '';
-        appendMessageToUI('model', "Memoria formattata. Pronto a ricominciare.");
-        closeSettings();
+    async function createImage(promptText) {
+      if (!API_KEY) {
+        return { error: "Inserisci la tua API_KEY nella riga 200 del file index.html per creare immagini." };
       }
-    }
-  </script>
-</body>
-</html>
+
+      try {
+        const response = await fetch("https://openai.com", {
+method: "POST",
+headers: {
+"Content-Type": "application/json",
+"Authorization": "Bearer " + API_KEY
+},
+body: JSON.stringify({
+model: "dall-e-3",
+prompt: promptText,
+n: 1,
+size: "1024x1024"
+})
+});
+const data = await response.json();
+if (data.error) return { error: "Errore: " + data.error.message };
+return { url: data.data[0].url };
+} catch (err) {
+return { error: "Errore di connessione durante la generazione dell'immagine." };
+}
+}
+async function handleSend() {
+const text = userInput.value.trim();
+const currentImage = selectedImageBase64;
+if (!text && !currentImage) return;
+appendBubble(text, currentImage, "user");
+userInput.value = "";
+selectedImageBase64 = null;
+imageInput.value = "";
+previewBar.classList.remove("active");
+if (isCreatorMode) {
+const loading = appendBubble("Sto creando l'immagine...", null, "bot");
+const result = await createImage(text || "Illustrazione digitale");
+if (result.error) {
+loading.querySelector("span").textContent = result.error;
+} else {
+loading.innerHTML = "";
+const img = document.createElement("img");
+img.src = result.url;
+loading.appendChild(img);
+}
+} else {
+const loading = appendBubble("Sid sta scrivendo...", null, "bot");
+const reply = await askSid(text || "Descrivi questa immagine.", currentImage);
+loading.querySelector("span").textContent = reply;
+}
+}
+sendBtn.addEventListener("click", handleSend);
+userInput.addEventListener("keydown", (e) => {
+if (e.key === "Enter") {
+e.preventDefault();
+handleSend();
+}
+});
